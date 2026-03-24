@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicole Sian 💖</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        #intro {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #ff6b81, #ff9a9e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 9999;
+            transition: 0.5s;
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: #ff6b81;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #letter {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 40px auto;
+            min-height: 100px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .glow {
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff4757;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .gallery img {
+            width: 280px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .secret {
+            margin: 30px;
+            cursor: pointer;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 80%;
+        }
+
+        #secretMsg {
+            display: none;
+            margin-top: 15px;
+            color: #ff4757;
+            font-weight: bold;
+            font-size: 1.1rem;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 30px 30px 0 0;
+            margin-top: 50px;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1000;
+            animation: floatUp 5s linear forwards;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="intro">
+    <h1 id="nameGlow">💌 Nicole Sian 💌</h1>
+    <p>I have something to tell you...</p>
+    <button onclick="start()">Open ❤️</button>
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="voice">
+    <source src="nicole_voice_message.wav" type="audio/wav">
+</audio>
+
+<div id="letter">
+    <p id="typing"></p>
+</div>
+
+<section class="gallery">
+    <img src="13877.jpg" alt="Memory 1">
+    <img src="13867.jpg" alt="Memory 2">
+    <img src="13864.jpg" alt="Memory 3">
+</section>
+
+<div class="secret" onclick="reveal()">
+    💖 Tap to reveal a secret message 💖
+    <div id="secretMsg">
+        Nicole… I really love you ❤️. I’ve been wanting to tell you this for a while. I would really wish you could give me a chance… maybe we can be more than just friends 🥺💖
+    </div>
+</div>
+
+<div class="footer">
+    <p>Send me 100 shillings for biscuits 😄</p>
+    <p><strong>0712710161</strong></p>
+    <p>And don’t forget to send me tirries 😉</p>
+</div>
+
+<script>
+    const name = "Nicole Sian";
+    const text = `Dear ${name} 💖, this is not just a website... it's a small piece of my heart. You mean so much to me. Your smile, your energy, your presence in my life is a blessing. I appreciate you, I value you, and I will always be here for you ❤️✨`;
+    let i = 0;
+
+    function start() {
+        // Hide intro overlay
+        document.getElementById('intro').style.opacity = '0';
+        setTimeout(() => {
+            document.getElementById('intro').style.display = 'none';
+        }, 500);
+
+        // Play audio (browsers allow this after the button click)
+        const music = document.getElementById('music');
+        const voice = document.getElementById('voice');
+        
+        music.play().catch(error => console.log("Music play blocked:", error));
+        voice.play().catch(error => console.log("Voice play blocked:", error));
+
+        // Start effects
+        typeWriter();
+        setInterval(createHeart, 300);
+    }
+
+    function typeWriter() {
+        if (i < text.length) {
+            document.getElementById("typing").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, 50);
+        }
+    }
+
+    function reveal() {
+        document.getElementById("secretMsg").style.display = "block";
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.innerHTML = '💖';
+        heart.className = 'heart';
+        
+        // Randomize position and size
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        heart.style.opacity = Math.random();
+        
+        document.body.appendChild(heart);
+        
+        // Remove from DOM after animation finishes to save memory
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+</script>
+
+</body>
+</html>
